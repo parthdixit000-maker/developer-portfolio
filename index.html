@@ -1,272 +1,1773 @@
 <!DOCTYPE html>
-
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parth Dixit — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Authentic SF Pro Priority Stack + Optical Inter Companion */
+      --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+      --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-<meta charset="UTF-8">
+      /* Spring & Liquid Motion Curves */
+      --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+      /* Rolls-Royce Obsidian & Champagne Liquid Glass Theme (Default) */
+      --bg-base: #040508;
+      --bg-grad-1: radial-gradient(ellipse 80% 55% at 18% 8%, rgba(214, 182, 118, 0.11), transparent 62%);
+      --bg-grad-2: radial-gradient(ellipse 70% 60% at 86% 18%, rgba(44, 62, 102, 0.24), transparent 65%);
+      --bg-grad-3: radial-gradient(ellipse 85% 60% at 50% 96%, rgba(88, 48, 66, 0.16), transparent 65%);
 
-<title>[Your Full Name] — Developer Portfolio</title>
+      --text-primary: rgba(248, 246, 242, 0.96);
+      --text-secondary: rgba(226, 223, 216, 0.72);
+      --text-muted: rgba(196, 190, 178, 0.52);
 
-<style>
+      --glass-bg: linear-gradient(148deg, rgba(255, 252, 245, 0.085) 0%, rgba(255, 252, 245, 0.025) 54%, rgba(214, 182, 118, 0.045) 100%);
+      --glass-bg-elevated: linear-gradient(148deg, rgba(255, 252, 245, 0.12) 0%, rgba(255, 252, 245, 0.035) 56%, rgba(214, 182, 118, 0.065) 100%);
+      --glass-pill-bg: rgba(255, 250, 240, 0.065);
+      --glass-pill-hover: rgba(255, 250, 240, 0.125);
+      --glass-border-rim: linear-gradient(135deg, rgba(255, 249, 236, 0.48) 0%, rgba(255, 255, 255, 0.08) 42%, rgba(255, 255, 255, 0.04) 68%, rgba(214, 182, 118, 0.34) 100%);
+      --glass-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.68),
+        0 6px 18px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 250, 240, 0.28),
+        inset 0 -1px 0 rgba(214, 182, 118, 0.08);
+      --glass-shadow-hover:
+        0 34px 80px rgba(0, 0, 0, 0.78),
+        0 10px 28px rgba(214, 182, 118, 0.10),
+        inset 0 1px 0 rgba(255, 250, 240, 0.46),
+        inset 0 -1px 0 rgba(214, 182, 118, 0.16);
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+      --accent: #d8ba7c;
+      --accent-bright: #ebd39d;
+      --accent-glow: rgba(216, 186, 124, 0.22);
+      --mint: #6ee7b7;
+      --mint-bg: rgba(110, 231, 183, 0.11);
+      --amber: #e8c47a;
+      --amber-bg: rgba(232, 196, 122, 0.12);
+      --sky-bg: rgba(216, 186, 124, 0.13);
+      --table-stripe: rgba(255, 252, 245, 0.024);
+      --table-header: rgba(255, 252, 245, 0.058);
+      --divider: rgba(255, 250, 240, 0.09);
+      --spotlight-color: rgba(255, 246, 224, 0.13);
+      --nav-bg: rgba(12, 13, 18, 0.64);
+      --nav-indicator: rgba(255, 250, 240, 0.13);
+      --coachline-color: rgba(214, 182, 118, 0.16);
+    }
 
-body {
+    html[data-theme="light"] {
+      /* Rolls-Royce Cashmere Alabaster & Champagne Pearl */
+      --bg-base: #ede8df;
+      --bg-grad-1: radial-gradient(ellipse 80% 55% at 15% 10%, rgba(214, 182, 118, 0.26), transparent 62%);
+      --bg-grad-2: radial-gradient(ellipse 70% 60% at 88% 18%, rgba(168, 178, 196, 0.30), transparent 64%);
+      --bg-grad-3: radial-gradient(ellipse 85% 60% at 50% 95%, rgba(203, 178, 152, 0.24), transparent 65%);
 
-font-family: Arial, sans-serif; color: #2c2c2c;
+      --text-primary: rgba(20, 22, 27, 0.94);
+      --text-secondary: rgba(46, 49, 58, 0.78);
+      --text-muted: rgba(86, 84, 80, 0.64);
 
-line-height: 1.75; max-width: 860px;
+      --glass-bg: linear-gradient(148deg, rgba(255, 253, 249, 0.72) 0%, rgba(255, 253, 249, 0.44) 56%, rgba(246, 240, 228, 0.58) 100%);
+      --glass-bg-elevated: linear-gradient(148deg, rgba(255, 254, 251, 0.84) 0%, rgba(255, 253, 249, 0.54) 58%, rgba(246, 240, 228, 0.68) 100%);
+      --glass-pill-bg: rgba(255, 253, 248, 0.58);
+      --glass-pill-hover: rgba(255, 254, 251, 0.86);
+      --glass-border-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.38) 44%, rgba(255, 255, 255, 0.24) 68%, rgba(196, 162, 98, 0.42) 100%);
+      --glass-shadow:
+        0 22px 52px rgba(28, 25, 20, 0.08),
+        0 4px 14px rgba(28, 25, 20, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(214, 182, 118, 0.16);
+      --glass-shadow-hover:
+        0 30px 68px rgba(28, 25, 20, 0.12),
+        0 8px 22px rgba(175, 138, 68, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(214, 182, 118, 0.28);
 
-margin: 48px auto; padding: 0 24px;
+      --accent: #9a7432;
+      --accent-bright: #805d21;
+      --accent-glow: rgba(154, 116, 50, 0.18);
+      --mint: #047857;
+      --mint-bg: rgba(4, 120, 87, 0.10);
+      --amber: #9a6715;
+      --amber-bg: rgba(180, 120, 24, 0.11);
+      --sky-bg: rgba(176, 138, 72, 0.13);
+      --table-stripe: rgba(255, 253, 249, 0.34);
+      --table-header: rgba(255, 253, 249, 0.64);
+      --divider: rgba(30, 28, 24, 0.09);
+      --spotlight-color: rgba(255, 255, 255, 0.68);
+      --nav-bg: rgba(250, 247, 241, 0.64);
+      --nav-indicator: rgba(255, 255, 255, 0.92);
+      --coachline-color: rgba(154, 116, 50, 0.18);
+    }
 
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-header {
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
 
-border-bottom: 4px solid #1F4E79;
+    section[id] {
+      scroll-margin-top: 90px;
+    }
 
-padding-bottom: 20px; margin-bottom: 36px;
+    body {
+      font-family: var(--font-text);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      letter-spacing: -0.011em;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3);
+      background-attachment: fixed;
+      line-height: 1.66;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.65s var(--ease-liquid), color 0.4s var(--ease-liquid);
+    }
 
-}
+    /* ============================================================
+       ROLLS-ROYCE BESPOKE SHOWROOM & STARLIGHT HEADLINER BACKDROP
+       ============================================================ */
+    .bespoke-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      pointer-events: none;
+    }
 
-h1 { color: #1F4E79; font-size: 2rem; margin-bottom: 6px; }
+    /* Velvet Studio Softbox Light Ribbons (Coachwork Lacquer Reflections) */
+    .silk-caustic {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      will-change: transform;
+      animation: glideSilk 32s ease-in-out infinite alternate;
+    }
 
-h2 {
+    .caustic-champagne {
+      width: 68vw;
+      height: 44vw;
+      max-width: 920px;
+      max-height: 580px;
+      top: -18%;
+      left: -14%;
+      background: radial-gradient(ellipse at center, rgba(214, 182, 118, 0.16), rgba(180, 145, 86, 0.04) 55%, transparent 75%);
+      transform: rotate(-14deg);
+      animation-duration: 34s;
+    }
 
-color: #2E75B6; font-size: 1.15rem; font-weight: bold;
+    .caustic-midnight {
+      width: 64vw;
+      height: 54vw;
+      max-width: 880px;
+      max-height: 700px;
+      top: 12%;
+      right: -18%;
+      background: radial-gradient(ellipse at center, rgba(48, 69, 112, 0.26), rgba(24, 34, 62, 0.08) 58%, transparent 76%);
+      animation-duration: 38s;
+      animation-delay: -9s;
+    }
 
-margin: 32px 0 14px; padding-left: 12px;
+    .caustic-bordeaux {
+      width: 58vw;
+      height: 42vw;
+      max-width: 780px;
+      max-height: 540px;
+      bottom: -20%;
+      left: 16%;
+      background: radial-gradient(ellipse at center, rgba(108, 52, 74, 0.16), rgba(45, 28, 48, 0.05) 60%, transparent 78%);
+      animation-duration: 30s;
+      animation-delay: -16s;
+    }
 
-border-left: 5px solid #2E75B6;
+    /* Architectural Diagonal Studio Sheen */
+    .showroom-sweep {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 248, 232, 0.028) 47%,
+        rgba(214, 182, 118, 0.045) 50%,
+        rgba(255, 248, 232, 0.022) 53%,
+        transparent 62%
+      );
+      animation: sweepStudio 26s ease-in-out infinite alternate;
+    }
 
-}
+    html[data-theme="light"] .showroom-sweep {
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.28) 48%,
+        rgba(214, 182, 118, 0.16) 50%,
+        rgba(255, 255, 255, 0.24) 52%,
+        transparent 62%
+      );
+    }
 
-.badge {
+    /* Subtle Bespoke Coachline Pinstripes Framing the Viewport */
+    .coachline-frame {
+      position: fixed;
+      inset: 14px;
+      z-index: -2;
+      border-radius: 34px;
+      border: 1px solid var(--coachline-color);
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.22) 50%, rgba(0,0,0,0.65));
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0.22) 50%, rgba(0,0,0,0.65));
+    }
 
-display: inline-block; background: #1F4E79; color: #fff;
+    /* Starlight Headliner Canvas */
+    #starlightCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.9;
+      transition: opacity 0.6s ease;
+    }
 
-padding: 4px 14px; border-radius: 16px;
+    html[data-theme="light"] #starlightCanvas {
+      opacity: 0.35;
+    }
 
-font-size: 0.82rem; margin: 4px 4px 4px 0;
+    /* Ultra-fine Obsidian Grain */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.024;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-}
+    @keyframes glideSilk {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(3%, -2.5%, 0) scale(1.04); }
+      100% { transform: translate3d(-2.5%, 3%, 0) scale(0.98); }
+    }
 
-.card {
+    @keyframes sweepStudio {
+      0% { transform: translate3d(-4%, -2%, 0); }
+      100% { transform: translate3d(4%, 2%, 0); }
+    }
 
-border: 1px solid #d0d8e4; border-radius: 8px;
+    /* Floating Apple Liquid Glass Capsule Navigation */
+    .floating-nav-wrap {
+      position: sticky;
+      top: 18px;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      margin-top: 22px;
+      pointer-events: none;
+    }
 
-padding: 20px 22px; margin: 12px 0; background: #f7faff;
+    .liquid-nav {
+      pointer-events: auto;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(30px) saturate(185%);
+      -webkit-backdrop-filter: blur(30px) saturate(185%);
+      box-shadow: var(--glass-shadow);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
 
-}
+    .liquid-nav::-webkit-scrollbar {
+      display: none;
+    }
 
-.card h3 { color: #1F4E79; margin-bottom: 8px; }
+    .liquid-nav::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--glass-border-rim);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
 
-.card p { margin-bottom: 6px; }
+    .nav-indicator {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      height: calc(100% - 12px);
+      border-radius: 999px;
+      background: var(--nav-indicator);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 250, 240, 0.42),
+        0 4px 14px rgba(0, 0, 0, 0.16);
+      transition:
+        transform 0.45s var(--ease-spring),
+        width 0.45s var(--ease-spring),
+        opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-table {
+    .nav-link {
+      position: relative;
+      z-index: 1;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--font-text);
+      font-size: 0.83rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.25s ease, transform 0.2s var(--ease-spring);
+      user-select: none;
+    }
 
-width: 100%; border-collapse: collapse; margin: 14px 0;
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
 
-}
+    .nav-link:active {
+      transform: scale(0.94);
+    }
 
-th {
+    .nav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--divider);
+      margin: 0 4px;
+      flex-shrink: 0;
+    }
 
-background: #1F4E79; color: #fff;
+    .theme-toggle {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: var(--glass-pill-bg);
+      color: var(--accent-bright);
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.34);
+      transition: transform 0.35s var(--ease-spring), background 0.25s ease;
+    }
 
-padding: 8px 12px; text-align: left; font-size: 0.9rem;
+    .theme-toggle:hover {
+      background: var(--glass-pill-hover);
+      transform: scale(1.06);
+    }
 
-}
+    .theme-toggle:active {
+      transform: scale(0.92);
+    }
 
-td { padding: 8px 12px; border-bottom: 1px solid #e0e8f0; font-size: 0.9rem; }
+    .theme-toggle svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.5s var(--ease-spring);
+    }
 
-tr:nth-child(even) td { background: #f0f5fb; }
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 28px auto max(36vh, 180px);
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      perspective: 1400px;
+    }
 
-a { color: #2E75B6; text-decoration: none; }
+    /* Core Liquid Glass Surface with Apple Genie Scroll Variables */
+    .glass-surface {
+      position: relative;
+      border-radius: 28px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(36px) saturate(165%) brightness(1.02);
+      -webkit-backdrop-filter: blur(36px) saturate(165%) brightness(1.02);
+      box-shadow: var(--glass-shadow);
+      padding: 32px 34px;
+      overflow: hidden;
+      will-change: transform, opacity, filter;
+      transform-origin: var(--genie-origin, center center);
+      transform:
+        perspective(1300px)
+        translate3d(0, var(--genie-y, 0px), 0)
+        scale(var(--genie-sx, 1), var(--genie-sy, 1))
+        rotateX(var(--genie-rx, 0deg));
+      opacity: var(--genie-opacity, 1);
+      filter: blur(var(--genie-blur, 0px));
+      transition:
+        box-shadow 0.55s var(--ease-liquid),
+        background 0.5s var(--ease-liquid);
+      --mx: 50%;
+      --my: 50%;
+    }
 
-a:hover { text-decoration: underline; }
+    .glass-surface.genie-focused {
+      box-shadow:
+        var(--glass-shadow-hover),
+        0 0 0 1px rgba(235, 211, 157, 0.35);
+    }
 
-footer {
+    /* Specular Rim Border */
+    .glass-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: var(--glass-border-rim);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+    }
 
-margin-top: 48px; padding-top: 18px;
+    /* Interactive Cursor-Reactive Refraction Spotlight */
+    .glass-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        440px circle at var(--mx) var(--my),
+        var(--spotlight-color),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-border-top: 1px solid #d0d8e4;
+    .glass-surface:hover::after {
+      opacity: 1;
+    }
 
-text-align: center; font-size: 0.82rem; color: #888;
+    .glass-surface > * {
+      position: relative;
+      z-index: 3;
+    }
 
-}
+    /* Top meniscus gloss line */
+    .meniscus {
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 250, 238, 0.72), transparent);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 4;
+    }
 
-</style>
+    /* Hero Header */
+    header.glass-surface {
+      background: var(--glass-bg-elevated);
+      padding: 40px 38px 36px;
+    }
 
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass-pill-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.3);
+      font-family: var(--font-text);
+      font-size: 0.79rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulseDot 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.65; }
+    }
+
+    .roll-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--sky-bg);
+      color: var(--accent-bright);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.28);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.6vw, 2.9rem);
+      font-weight: 680;
+      letter-spacing: -0.036em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, var(--text-primary) 35%, var(--accent-bright) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-text);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 450;
+      letter-spacing: -0.012em;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 24px;
+    }
+
+    .badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--glass-pill-bg);
+      color: var(--text-primary);
+      font-family: var(--font-text);
+      font-size: 0.83rem;
+      font-weight: 500;
+      letter-spacing: -0.008em;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 250, 240, 0.36),
+        0 4px 12px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      cursor: default;
+      transition:
+        transform 0.4s var(--ease-spring),
+        background 0.3s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .badge::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 248, 232, 0.32), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s var(--ease-liquid);
+    }
+
+    .badge:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: var(--glass-pill-hover);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 250, 240, 0.62),
+        0 8px 20px var(--accent-glow);
+    }
+
+    .badge:hover::before {
+      left: 140%;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--glass-pill-bg);
+      color: var(--accent-bright);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.36);
+      flex-shrink: 0;
+    }
+
+    .section-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.26rem;
+      font-weight: 640;
+      letter-spacing: -0.022em;
+      color: var(--text-primary);
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.965rem;
+    }
+
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Nested Liquid Glass Cards (Projects) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 22px;
+      padding: 23px 25px;
+      background: linear-gradient(155deg, rgba(255, 252, 245, 0.08) 0%, rgba(255, 252, 245, 0.02) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 250, 240, 0.28),
+        inset 0 -1px 0 rgba(214, 182, 118, 0.08),
+        0 10px 26px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+      transition:
+        transform 0.45s var(--ease-spring),
+        box-shadow 0.45s var(--ease-liquid),
+        background 0.45s ease;
+    }
+
+    html[data-theme="light"] .card {
+      background: linear-gradient(155deg, rgba(255, 254, 251, 0.68) 0%, rgba(255, 253, 248, 0.36) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 8px 24px rgba(28, 25, 20, 0.05);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: var(--glass-border-rim);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx) var(--my), var(--spotlight-color), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.008);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .card:hover::after {
+      opacity: 1;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.09rem;
+      font-weight: 630;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.018em;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tech-line {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    /* Liquid Glass Links & Action Pills */
+    .glass-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 4px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--glass-pill-bg);
+      color: var(--accent-bright);
+      text-decoration: none;
+      font-family: var(--font-text);
+      font-size: 0.87rem;
+      font-weight: 540;
+      letter-spacing: -0.008em;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.32);
+      transition:
+        transform 0.35s var(--ease-spring),
+        background 0.25s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .glass-link:hover {
+      background: var(--glass-pill-hover);
+      transform: translateY(-1px) scale(1.02);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 250, 240, 0.56),
+        0 6px 18px var(--accent-glow);
+    }
+
+    .glass-link:active {
+      transform: scale(0.96);
+    }
+
+    .glass-link svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .glass-link:hover .arrow-icon {
+      transform: translateX(3px);
+    }
+
+    /* Glass Table */
+    .table-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+      background: rgba(255, 252, 245, 0.015);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: var(--table-header);
+      color: var(--accent-bright);
+      padding: 12px 16px;
+      text-align: left;
+      font-family: var(--font-text);
+      font-size: 0.77rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-top: 1px solid var(--divider);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      transition: background 0.25s ease;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--table-stripe);
+    }
+
+    tbody tr:hover td {
+      background: var(--glass-pill-bg);
+      color: var(--text-primary);
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: var(--text-primary);
+      width: 150px;
+    }
+
+    /* Certifications List */
+    .cert-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .cert-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 17px 19px;
+      border-radius: 18px;
+      background: var(--glass-pill-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.26);
+      transition: transform 0.35s var(--ease-spring), background 0.3s ease;
+    }
+
+    .cert-item:hover {
+      transform: translateY(-2px);
+      background: var(--glass-pill-hover);
+    }
+
+    .cert-title {
+      font-family: var(--font-text);
+      font-size: 0.94rem;
+      font-weight: 540;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .cert-tag {
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+    }
+
+    .tag-earned {
+      background: var(--mint-bg);
+      color: var(--mint);
+    }
+
+    .tag-planned {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .tag-progress {
+      background: var(--sky-bg);
+      color: var(--accent-bright);
+    }
+
+    /* Contact Grid (GitHub & Email Only) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 17px 19px;
+      border-radius: 20px;
+      background: var(--glass-pill-bg);
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.32);
+      transition:
+        transform 0.4s var(--ease-spring),
+        background 0.3s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-3px) scale(1.015);
+      background: var(--glass-pill-hover);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 250, 240, 0.58),
+        0 12px 26px var(--accent-glow);
+    }
+
+    .contact-card:active {
+      transform: scale(0.97);
+    }
+
+    .contact-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--sky-bg);
+      color: var(--accent-bright);
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.34);
+    }
+
+    .contact-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .contact-value {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 540;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    /* Footer */
+    footer.glass-surface {
+      padding: 18px 24px;
+      border-radius: 999px;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      letter-spacing: -0.005em;
+    }
+
+    /* Genie Scroll Ready State */
+    .reveal {
+      opacity: var(--genie-opacity, 1);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .coachline-frame {
+        inset: 8px;
+        border-radius: 26px;
+      }
+
+      .container {
+        margin: 18px auto 48px;
+        padding: 0 14px;
+        gap: 18px;
+      }
+
+      .glass-surface {
+        padding: 22px 20px;
+        border-radius: 24px;
+      }
+
+      header.glass-surface {
+        padding: 28px 22px;
+      }
+
+      td:first-child {
+        width: 112px;
+      }
+
+      footer.glass-surface {
+        border-radius: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .glass-surface,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-
-<h1>Hi, I am [Your Full Name]</h1>
-
-<p>B.Tech CSE Student • K.R. Mangalam University, Gurugram • Batch 2024–28</p>
-
-<p style="margin-top:12px">
-
-<span class="badge">Python</span>
-
-<span class="badge">Linux</span>
-
-<span class="badge">Git & GitHub</span>
-
-<span class="badge">Shell Scripting</span>
-
-<span class="badge">REST APIs</span>
-
-<span class="badge">Markdown</span>
-
-</p>
-
-</header>
-
-<h2>About Me</h2>
-
-<p>
-
-[Write 2–3 sentences here: your background, your primary technical interest,
-
-and one specific career goal. Be direct and specific.]
-
-</p>
-
-<h2>Featured Projects</h2>
-
-<div class="card">
-
-<h3>CSE103 Lab — GitHub Collaboration & API Interaction</h3>
-
-<p>55
-
-K.R. Mangalam University | CSE103 Lab Manual
-
-Lab repository covering Git workflows, Linux shell scripting,
-
-Markdown documentation, REST API interaction using curl and Postman,
-
-and debugging techniques.
-
-</p>
-
-<p><strong>Tech Stack:</strong> Python, Bash, Git, GitHub, curl, jq, Linux</p>
-
-<p>
-
-<a href="https://github.com/[username]/cse103-lab-LAB3">
-
-View Repository on GitHub →
-
-</a>
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Developer Portfolio Index</h3>
-
-<p>
-
-A centralised index of all my repositories, a 6-semester learning roadmap,
-
-and a coding platform progress tracker.
-
-</p>
-
-<p><strong>Tech Stack:</strong> Markdown, HTML, CSS, GitHub Pages</p>
-
-<p>
-
-<a href="https://github.com/[username]/developer-portfolio">
-
-View Repository on GitHub →
-
-</a>
-
-</p>
-
-</div>
-
-<h2>Technical Skills</h2>
-
-<table>
-
-<tr><th>Category</th><th>Technologies</th></tr>
-
-<tr><td>Languages</td><td>Python (Beginner), Bash / Shell Scripting</td></tr>
-
-<tr><td>Tools</td><td>Git, GitHub, VS Code, Linux Terminal, curl, Postman</td></tr>
-
-<tr><td>Concepts</td><td>File Systems, Process Management, REST APIs, Markdown</td></tr>
-
-<tr><td>Platforms</td><td>HackerRank, LeetCode, freeCodeCamp</td></tr>
-
-</table>
-
-<h2>Certifications & Progress</h2>
-
-<p>
-
-HackerRank Python Basic —
-
-<a href="[certificate URL or 'In Progress']">[Earned / In Progress]</a>
-
-</p>
-
-<p>LeetCode: [X] Easy problems solved</p>
-
-<p>freeCodeCamp: Responsive Web Design — In Progress</p>
-
-<h2>Learning Roadmap</h2>
-
-<p>
-
-I have planned a structured 6-semester roadmap covering core CS,
-
-databases, web development, and my chosen specialisation track
-
-(<strong>[Track A / B / C / D]</strong>).
-
-Full details:
-
-<a href="https://github.com/[username]/developer-portfolio/blob/main/LEARNING_ROADMAP.md">
-
-View Roadmap
-
-</a>
-
-</p>
-
-<h2>Contact</h2>
-
-<p>GitHub    :
-
-<a href="https://github.com/[username]">github.com/[username]</a></p>
-
-<p>LinkedIn :
-
-<a href="https://linkedin.com/in/[profile-id]">linkedin.com/in/[profile-id]</a></p>
-
-<p>Email    : [your college email]</p>
-
-<footer>
-
-Built with HTML & CSS • Hosted on GitHub Pages •
-
-Updated [Month Year]
-
-</footer>
-
+  <!-- Bespoke Rolls-Royce Showroom & Starlight Backdrop -->
+  <div class="bespoke-backdrop" aria-hidden="true">
+    <div class="silk-caustic caustic-champagne"></div>
+    <div class="silk-caustic caustic-midnight"></div>
+    <div class="silk-caustic caustic-bordeaux"></div>
+    <div class="showroom-sweep"></div>
+  </div>
+  <canvas id="starlightCanvas" aria-hidden="true"></canvas>
+  <div class="coachline-frame" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Apple Liquid Glass Pill Navigation -->
+  <div class="floating-nav-wrap">
+    <nav class="liquid-nav" aria-label="Portfolio navigation">
+      <div class="nav-indicator" id="navIndicator"></div>
+      <a href="#about" class="nav-link active">About</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#certifications" class="nav-link">Certifications</a>
+      <a href="#roadmap" class="nav-link">Roadmap</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle Obsidian / Cashmere Liquid Glass">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <header class="glass-surface reveal is-visible" data-spotlight>
+      <div class="meniscus"></div>
+      <div class="hero-top">
+        <span class="status-pill">
+          <span class="status-dot"></span>
+          AI\ML Section A &bull; Batch 2026–2030
+        </span>
+        <span class="roll-pill">Roll No: 2601730123</span>
+      </div>
+
+      <h1>Hi, I am Parth Dixit</h1>
+      <p class="hero-subtitle">
+        AI\ML Section A Student &bull; K.R. Mangalam University, Gurugram &bull; Batch 2026–2030
+      </p>
+
+      <div class="badge-row">
+        <span class="badge">Python</span>
+        <span class="badge">Linux</span>
+        <span class="badge">Git &amp; GitHub</span>
+        <span class="badge">Shell Scripting</span>
+        <span class="badge">REST APIs</span>
+        <span class="badge">Markdown</span>
+      </div>
+    </header>
+
+    <!-- About Me -->
+    <section id="about" class="glass-surface reveal" data-spotlight>
+      <div class="meniscus"></div>
+      <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <h2>About Me</h2>
+      </div>
+      <p>
+        I am an AI\ML Section A student (Roll No: <strong>2601730123</strong>) at
+        K.R. Mangalam University, Gurugram, with a strong focus on Linux systems, Bash automation, and Python
+        development. I enjoy building practical command-line utilities and working with Git, GitHub, and REST APIs.
+        My career goal is to specialize in AI\ML Section A (Artificial Intelligence &amp; Machine Learning) to design reliable,
+        scalable software systems.
+      </p>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="glass-surface reveal" data-spotlight>
+      <div class="meniscus"></div>
+      <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </span>
+        <h2>Featured Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card" data-spotlight>
+          <h3>DeveloperPortfolio — Capstone Project</h3>
+          <p>
+            Beginner Developer Ecosystem Portfolio showcasing workstation Linux system profiling, binary conversions,
+            automated Bash scripts (sysinfo.sh and backup.sh), GitHub &amp; JSONPlaceholder REST API integration,
+            a technical resume, and a 6-semester AI\ML Section A learning roadmap.
+          </p>
+          <p class="tech-line">
+            <strong>Tech Stack:</strong> Python, Bash, Linux, Git, GitHub, curl, jq, HTML, CSS, Markdown
+          </p>
+          <a class="glass-link" href="https://github.com/ParthDixit123/DeveloperPortfolio" target="_blank" rel="noopener noreferrer">
+            <span>View Repository on GitHub</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </article>
+
+        <article class="card" data-spotlight>
+          <h3>CSE103 Lab — GitHub Collaboration &amp; API Interaction</h3>
+          <p>
+            Lab repository covering Git workflows, Linux shell scripting, Markdown documentation,
+            REST API interaction using curl and Postman, and debugging techniques.
+          </p>
+          <p class="tech-line">
+            <strong>Tech Stack:</strong> Python, Bash, Git, GitHub, curl, jq, Linux
+          </p>
+          <a class="glass-link" href="https://github.com/ParthDixit123/cse103-lab-LAB3" target="_blank" rel="noopener noreferrer">
+            <span>View Repository on GitHub</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="glass-surface reveal" data-spotlight>
+      <div class="meniscus"></div>
+      <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <path d="M8 21h8M12 17v4"></path>
+          </svg>
+        </span>
+        <h2>Technical Skills</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Technologies</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Languages</td>
+              <td>Python (Beginner), C++, Bash / Shell Scripting</td>
+            </tr>
+            <tr>
+              <td>Tools</td>
+              <td>Git, GitHub, VS Code, Linux Terminal (Ubuntu / WSL2), curl, jq, Postman</td>
+            </tr>
+            <tr>
+              <td>Concepts</td>
+              <td>File Systems, Process Management, Binary Arithmetic, REST APIs, Markdown</td>
+            </tr>
+            <tr>
+              <td>Platforms</td>
+              <td>HackerRank, LeetCode, freeCodeCamp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Certifications & Progress -->
+    <section id="certifications" class="glass-surface reveal" data-spotlight>
+      <div class="meniscus"></div>
+      <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"></circle>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+          </svg>
+        </span>
+        <h2>Certifications &amp; Progress</h2>
+      </div>
+
+      <div class="cert-list">
+        <div class="cert-item">
+          <span class="cert-title">HackerRank Python (Basic)</span>
+          <span class="cert-tag tag-earned">Earned</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-title">NPTEL Introduction to Programming in Python</span>
+          <span class="cert-tag tag-planned">Planned (Target: Semester 2)</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-title">LeetCode: Practicing Easy DSA problems</span>
+          <span class="cert-tag tag-progress">Active Practice</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-title">freeCodeCamp: Responsive Web Design</span>
+          <span class="cert-tag tag-progress">In Progress</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Roadmap -->
+    <section id="roadmap" class="glass-surface reveal" data-spotlight>
+      <div class="meniscus"></div>
+      <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+            <line x1="9" y1="3" x2="9" y2="18"></line>
+            <line x1="15" y1="6" x2="15" y2="21"></line>
+          </svg>
+        </span>
+        <h2>Learning Roadmap</h2>
+      </div>
+      <p>
+        I have planned a structured semester-wise roadmap covering core CS, databases, web development,
+        and my chosen course track (<strong>AI\ML Section A</strong>).
+      </p>
+      <div style="margin-top: 12px;">
+        <a class="glass-link" href="https://github.com/ParthDixit123/DeveloperPortfolio/blob/main/Portfolio/learning_roadmap.md" target="_blank" rel="noopener noreferrer">
+          <span>View Full Roadmap</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact (GitHub & Email Only) -->
+    <section id="contact" class="glass-surface reveal" data-spotlight>
+      <div class="meniscus"></div>
+      <div class="section-head">
+        <span class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </span>
+        <h2>Contact</h2>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-card" href="https://github.com/ParthDixit123" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </span>
+          <span>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/ParthDixit123</span>
+          </span>
+        </a>
+
+        <a class="contact-card" href="mailto:parthdixit0410@gmail.com">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </span>
+          <span>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">parthdixit0410@gmail.com</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-surface reveal">
+      Built with HTML &amp; CSS &bull; Hosted on GitHub Pages &bull; Parth Dixit (2601730123) &bull; AI\ML Section A &bull; Updated December 2026
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Rolls-Royce Starlight Headliner subtle fiber-optic canvas
+      const canvas = document.getElementById("starlightCanvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let stars = [];
+      let w = 0;
+      let h = 0;
+
+      function initStars() {
+        if (!canvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(82, Math.max(42, Math.floor((w * h) / 22000)));
+        stars = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: i % 7 === 0 ? 1.55 : Math.random() * 0.95 + 0.45,
+          baseAlpha: Math.random() * 0.48 + 0.16,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.008 + 0.004,
+          driftX: (Math.random() - 0.5) * 0.06,
+          driftY: (Math.random() - 0.5) * 0.04,
+          warm: i % 3 === 0
+        }));
+      }
+
+      function drawStars(time) {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, w, h);
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          if (!prefersReducedMotion) {
+            s.x = (s.x + s.driftX + w) % w;
+            s.y = (s.y + s.driftY + h) % h;
+          }
+          const pulse = prefersReducedMotion ? 1 : 0.65 + 0.35 * Math.sin(time * s.speed * 0.12 + s.phase);
+          const alpha = s.baseAlpha * pulse;
+          const color = isLight
+            ? `rgba(154, 116, 50, ${alpha * 0.55})`
+            : s.warm
+              ? `rgba(235, 211, 157, ${alpha})`
+              : `rgba(248, 246, 242, ${alpha * 0.85})`;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+
+          if (s.r > 1.35) {
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = isLight
+              ? `rgba(154, 116, 50, ${alpha * 0.08})`
+              : `rgba(235, 211, 157, ${alpha * 0.12})`;
+            ctx.fill();
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(drawStars);
+        }
+      }
+
+      if (canvas && ctx) {
+        initStars();
+        requestAnimationFrame(drawStars);
+        window.addEventListener("resize", initStars);
+      }
+
+      // 2. Cursor-reactive specular spotlight across glass panels
+      const spotlightNodes = document.querySelectorAll("[data-spotlight]");
+      spotlightNodes.forEach((node) => {
+        node.addEventListener("pointermove", (e) => {
+          const rect = node.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          node.style.setProperty("--mx", x.toFixed(2) + "%");
+          node.style.setProperty("--my", y.toFixed(2) + "%");
+        });
+      });
+
+      // 3. Unified Apple Genie Scroll Engine & Exact Position Nav Sync
+      const navWrap = document.querySelector(".floating-nav-wrap");
+      const indicator = document.getElementById("navIndicator");
+      const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+      const sections = navLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+      const glassPanels = Array.from(document.querySelectorAll(".glass-surface"));
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function smoothstep(t) {
+        return t * t * (3 - 2 * t);
+      }
+
+      function easeInOutQuint(t) {
+        return t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+      }
+
+      function getDocTop(el) {
+        let top = 0;
+        let curr = el;
+        while (curr) {
+          top += curr.offsetTop || 0;
+          curr = curr.offsetParent;
+        }
+        return top;
+      }
+
+      function getNavClearance() {
+        if (!navWrap) return 86;
+        return Math.round(navWrap.getBoundingClientRect().bottom + 18);
+      }
+
+      function moveIndicator(targetLink) {
+        if (!targetLink || !indicator) return;
+        const offsetX = targetLink.offsetLeft - 6;
+        indicator.style.width = targetLink.offsetWidth + "px";
+        indicator.style.transform = `translateX(${offsetX}px)`;
+      }
+
+      function setActiveLink(targetLink) {
+        navLinks.forEach((l) => l.classList.remove("active"));
+        if (targetLink) {
+          targetLink.classList.add("active");
+          moveIndicator(targetLink);
+        }
+      }
+
+      // Genie Scroll Physics State per Glass Surface
+      const panelStates = glassPanels.map((el) => ({
+        el,
+        y: 0,
+        sx: 1,
+        sy: 1,
+        rx: 0,
+        op: 1,
+        blur: 0,
+        origin: "center center"
+      }));
+
+      let genieRafId = null;
+
+      function computePanelTarget(el) {
+        if (prefersReducedMotion) {
+          return { y: 0, sx: 1, sy: 1, rx: 0, op: 1, blur: 0, origin: "center center" };
+        }
+        const vh = window.innerHeight;
+        const scrollY = window.scrollY;
+        const docTop = getDocTop(el);
+        const height = el.offsetHeight;
+        const top = docTop - scrollY;
+        const bottom = top + height;
+        const navClear = getNavClearance();
+
+        // Top Dock Exit Genie (tapers upward toward the floating capsule nav)
+        const remaining = bottom - navClear;
+        const exitBand = Math.min(height * 0.72, Math.max(vh * 0.34, 180));
+        let exitP = 0;
+        if (top < navClear && remaining < exitBand) {
+          exitP = smoothstep(clamp(1 - remaining / exitBand, 0, 1));
+        }
+
+        // Bottom Entry Genie (unfurls smoothly out of mist into focus)
+        const entered = vh - top;
+        const enterBand = Math.min(height * 0.55, Math.max(vh * 0.32, 160));
+        let enterP = 0;
+        if (entered < enterBand && top > navClear) {
+          enterP = smoothstep(clamp(1 - entered / enterBand, 0, 1));
+        }
+
+        if (exitP > 0.001) {
+          return {
+            y: -exitP * 24,
+            sx: 1 - exitP * 0.14,
+            sy: 1 - exitP * 0.09,
+            rx: exitP * 6.5,
+            op: 1 - exitP * 0.82,
+            blur: exitP * 5.5,
+            origin: "center top"
+          };
+        }
+
+        if (enterP > 0.001) {
+          return {
+            y: enterP * 30,
+            sx: 1 - enterP * 0.10,
+            sy: 1 - enterP * 0.08,
+            rx: -enterP * 5.5,
+            op: 1 - enterP * 0.78,
+            blur: enterP * 5.0,
+            origin: "center bottom"
+          };
+        }
+
+        return { y: 0, sx: 1, sy: 1, rx: 0, op: 1, blur: 0, origin: "center center" };
+      }
+
+      function applyPanelState(st, immediate) {
+        const target = computePanelTarget(st.el);
+        const k = immediate ? 1 : 0.24;
+
+        st.y += (target.y - st.y) * k;
+        st.sx += (target.sx - st.sx) * k;
+        st.sy += (target.sy - st.sy) * k;
+        st.rx += (target.rx - st.rx) * k;
+        st.op += (target.op - st.op) * k;
+        st.blur += (target.blur - st.blur) * k;
+
+        if (st.origin !== target.origin) {
+          st.origin = target.origin;
+          st.el.style.setProperty("--genie-origin", target.origin);
+        }
+
+        st.el.style.setProperty("--genie-y", st.y.toFixed(2) + "px");
+        st.el.style.setProperty("--genie-sx", st.sx.toFixed(4));
+        st.el.style.setProperty("--genie-sy", st.sy.toFixed(4));
+        st.el.style.setProperty("--genie-rx", st.rx.toFixed(2) + "deg");
+        st.el.style.setProperty("--genie-opacity", st.op.toFixed(3));
+        st.el.style.setProperty("--genie-blur", st.blur.toFixed(2) + "px");
+
+        return (
+          Math.abs(target.y - st.y) > 0.08 ||
+          Math.abs(target.sx - st.sx) > 0.0008 ||
+          Math.abs(target.op - st.op) > 0.003 ||
+          Math.abs(target.blur - st.blur) > 0.05
+        );
+      }
+
+      function tickGenie() {
+        let needsMore = false;
+        for (let i = 0; i < panelStates.length; i++) {
+          if (applyPanelState(panelStates[i], false)) {
+            needsMore = true;
+          }
+        }
+        if (needsMore) {
+          genieRafId = requestAnimationFrame(tickGenie);
+        } else {
+          genieRafId = null;
+        }
+      }
+
+      function requestGenieUpdate(immediate) {
+        if (immediate) {
+          if (genieRafId) {
+            cancelAnimationFrame(genieRafId);
+            genieRafId = null;
+          }
+          for (let i = 0; i < panelStates.length; i++) {
+            applyPanelState(panelStates[i], true);
+          }
+          return;
+        }
+        if (!genieRafId) {
+          genieRafId = requestAnimationFrame(tickGenie);
+        }
+      }
+
+      // Exact Scroll-Spy + Programmatic Genie Scroll
+      let scrollAnimId = null;
+      let lockedNavLink = null;
+      let focusTimerId = null;
+
+      function cancelProgrammaticScroll() {
+        if (scrollAnimId) {
+          cancelAnimationFrame(scrollAnimId);
+          scrollAnimId = null;
+        }
+        lockedNavLink = null;
+      }
+
+      function syncNavToScroll() {
+        if (lockedNavLink || !sections.length) return;
+        const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const y = window.scrollY;
+
+        let activeSection = sections[0];
+        if (y >= maxScrollY - 12) {
+          activeSection = sections[sections.length - 1];
+        } else if (y > 16) {
+          const focusY = y + getNavClearance() + 56;
+          for (let i = 0; i < sections.length; i++) {
+            if (getDocTop(sections[i]) <= focusY) {
+              activeSection = sections[i];
+            }
+          }
+        }
+
+        const matching = navLinks.find(
+          (link) => link.getAttribute("href") === "#" + activeSection.id
+        );
+        if (matching && !matching.classList.contains("active")) {
+          setActiveLink(matching);
+        }
+      }
+
+      function flashSectionFocus(section) {
+        if (!section) return;
+        glassPanels.forEach((p) => p.classList.remove("genie-focused"));
+        section.classList.add("genie-focused");
+        if (focusTimerId) clearTimeout(focusTimerId);
+        focusTimerId = setTimeout(() => {
+          section.classList.remove("genie-focused");
+        }, 780);
+      }
+
+      function genieScrollToSection(section, link) {
+        if (!section) return;
+        cancelProgrammaticScroll();
+
+        const startY = window.scrollY;
+        const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const targetY = clamp(getDocTop(section) - getNavClearance(), 0, maxScrollY);
+        const delta = targetY - startY;
+
+        if (link) {
+          lockedNavLink = link;
+          setActiveLink(link);
+          const href = link.getAttribute("href");
+          if (href && history.replaceState) {
+            history.replaceState(null, "", href);
+          }
+        }
+
+        if (prefersReducedMotion || Math.abs(delta) < 2) {
+          window.scrollTo(0, targetY);
+          requestGenieUpdate(true);
+          lockedNavLink = null;
+          flashSectionFocus(section);
+          return;
+        }
+
+        const duration = clamp(520 + Math.abs(delta) * 0.38, 520, 920);
+        const startTime = performance.now();
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const t = clamp(elapsed / duration, 0, 1);
+          const eased = easeInOutQuint(t);
+          window.scrollTo(0, startY + delta * eased);
+
+          if (t < 1) {
+            scrollAnimId = requestAnimationFrame(step);
+          } else {
+            window.scrollTo(0, targetY);
+            scrollAnimId = null;
+            lockedNavLink = null;
+            flashSectionFocus(section);
+          }
+        }
+
+        scrollAnimId = requestAnimationFrame(step);
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || !href.startsWith("#")) return;
+          const targetSection = document.querySelector(href);
+          if (!targetSection) return;
+          e.preventDefault();
+          genieScrollToSection(targetSection, link);
+        });
+      });
+
+      // Cancel auto-scroll cleanly if user takes manual control
+      ["wheel", "touchstart"].forEach((evt) => {
+        window.addEventListener(evt, cancelProgrammaticScroll, { passive: true });
+      });
+      window.addEventListener("keydown", (e) => {
+        if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+          cancelProgrammaticScroll();
+        }
+      });
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          requestGenieUpdate(false);
+          syncNavToScroll();
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("resize", () => {
+        moveIndicator(document.querySelector(".nav-link.active"));
+        requestGenieUpdate(true);
+        syncNavToScroll();
+      });
+
+      // Initial layout + deep-link hash alignment
+      requestAnimationFrame(() => {
+        requestGenieUpdate(true);
+        if (window.location.hash) {
+          const hashTarget = document.querySelector(window.location.hash);
+          const hashLink = navLinks.find(
+            (l) => l.getAttribute("href") === window.location.hash
+          );
+          if (hashTarget) {
+            const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            const exactY = clamp(getDocTop(hashTarget) - getNavClearance(), 0, maxScrollY);
+            window.scrollTo(0, exactY);
+            requestGenieUpdate(true);
+            if (hashLink) setActiveLink(hashLink);
+            return;
+          }
+        }
+        syncNavToScroll();
+        moveIndicator(document.querySelector(".nav-link.active"));
+      });
+
+      // 5. Obsidian / Cashmere Liquid Glass Theme Toggle
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+
+      const sunSvg =
+        '<circle cx="12" cy="12" r="4"></circle>' +
+        '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      const moonSvg =
+        '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      toggleBtn.addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        root.setAttribute("data-theme", isDark ? "light" : "dark");
+        themeIcon.innerHTML = isDark ? moonSvg : sunSvg;
+        if (prefersReducedMotion) requestAnimationFrame(drawStars);
+      });
+    })();
+  </script>
 </body>
-
 </html>
-
